@@ -1343,6 +1343,10 @@
     function backup_file(btn) {
         var endpoint = document.getElementById('BACKUP_SELECT').value;
         var url = '<%=luci.dispatcher.build_url("admin", "services", "openclash")%>' + '/' + endpoint;
+        if (window.location.protocol === 'http:') {
+            window.location.href = url;
+            return false;
+        }
         setBtnBusy(btn, true, '<%:Backing up...%>');
         var xhr = new XMLHttpRequest();
         xhr.open('GET', url, true);
